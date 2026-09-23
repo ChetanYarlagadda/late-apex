@@ -1,0 +1,102 @@
+## Suck, squeeze, bang, blow
+
+Almost every racing engine you will drive in Assetto Corsa works the same way: a piston slides up
+and down a cylinder, connected by a rod to a crankshaft that turns that motion into rotation. It
+takes **four strokes** of the piston — two full turns of the crank, 720° — to complete one cycle,
+and only one of those four strokes actually pushes.
+
+**Intake** (0–180°): the intake valve opens and the piston falls, drawing in air and fuel.
+**Compression** (180–360°): both valves close and the piston rises, squeezing the charge to a tenth
+of its volume — the compression ratio. **Power** (360–540°): a spark just before the top ignites
+the mixture, and the expanding gas drives the piston down. This is the only stroke that makes
+torque. **Exhaust** (540–720°): the exhaust valve opens and the rising piston pushes the burnt gas
+out. Then it all starts again.
+
+<Figure title="Inline-four, cut open" kind="3D · interactive" caption="Each cylinder is colour-coded by stroke. Pause and drag the crank angle to step through one cycle; the label above every cylinder tells you what it is doing. The engine is slowed 40× so that at 8,000 rpm you still see individual strokes.">
+  <EngineLab />
+</Figure>
+
+Slow it right down and watch cylinder 1 through a full cycle. Now watch all four together: with a
+**firing order** of 1-3-4-2 and a power stroke every 180° of crank, there is always exactly one
+cylinder pushing. That is why an inline-four is the smallest engine that feels smooth — and why
+a V8 or V12, with a push every 90° or 60°, feels like it has no gaps at all.
+
+<Callout tone="physics" title="Pistons 1 and 4 move together">
+  On an inline-four the crank throws are arranged 0°–180°–180°–0°, so the outer pair of pistons
+  rise and fall together and the inner pair do the opposite. They are half a cycle apart, though:
+  when cylinder 1 is on its power stroke, cylinder 4 is on intake. Same position, different job.
+</Callout>
+
+## Torque is the push, power is the push times the speed
+
+The push on the piston, transmitted through the crank, is **torque** — a twisting force, measured
+in newton-metres. Torque is what you feel in your back when you floor it. But torque alone does
+not say how fast the car goes: a big push delivered slowly and a smaller push delivered often can
+do the same work.
+
+**Power** is torque multiplied by how fast the crank is turning. In the units engineers use:
+
+<Callout tone="physics" title="Power = torque × angular speed">
+  **P (kW) = T (N·m) × rpm × 2π / 60 / 1000**. At 5,000 rpm, 200 N·m is 105 kW. At 7,000 rpm the
+  same 200 N·m would be 147 kW. Speed multiplies the push.
+</Callout>
+
+Look at the chart below the engine. Torque rises with rpm as the engine breathes better, plateaus,
+then falls as the valves and ports can no longer fill the cylinders fast enough. Power keeps rising
+past the torque peak — because rpm is still climbing faster than torque is falling — and peaks
+later. That gap between the two peaks is where you should be driving.
+
+## Reading a torque curve like a driver
+
+Everything about gear choice follows from that chart. To accelerate as hard as possible you want
+the most **power** at the wheels, at every moment. So:
+
+**Rev it past the torque peak.** Peak torque is not where the car is fastest — peak power is
+later. A road-car habit of short-shifting at the torque peak leaves acceleration on the table in a
+race car.
+
+**Shift when the next gear gives you more.** After a shift the rpm drops by the gear ratio. The
+right shift point is where the power you land at in the next gear equals the power you are giving
+up in this one — for a peaky engine that is at or near the redline; for a flat, torquey engine it
+can be earlier.
+
+**Short-shift for grip, not for speed.** Out of a slow corner with the rear tyres already busy,
+an early shift softens the push and keeps the tyres inside the friction circle. That is a traction
+decision, not a power one — and on the Nordschleife's uphill exits (Hohe Acht, Ex-Mühle) it is
+often worth a tenth.
+
+<Callout tone="track">
+  Döttinger Höhe is your dyno. A GT3 spends 30 seconds at full throttle there, through three gears.
+  If your shift points are wrong you will see it in the speed at Antoniusbuche every single lap.
+</Callout>
+
+<Exercise car="Any naturally aspirated car — a Lotus Exige or a GT3 is ideal" laps="6 laps, one straight" track="Nürburgring Nordschleife — Döttinger Höhe">
+  <ol>
+    <li>Open the car's specs in Content Manager and note the rpm of peak torque and peak power.</li>
+    <li>Laps 1–2: shift at the torque peak on Döttinger Höhe. Note the speed at Antoniusbuche.</li>
+    <li>Laps 3–4: shift at the redline. Note the speed.</li>
+    <li>Laps 5–6: shift halfway between peak power and the redline. Compare all three — the
+    redline or just below should win, and by more than you expect.</li>
+  </ol>
+</Exercise>
+
+<Quiz lessonId="powertrain/four-stroke-engine" questions={[
+  {
+    q: "How many crank rotations does one complete four-stroke cycle take?",
+    options: ["One (360°)", "Two (720°)", "Four (1440°)"],
+    answer: 1,
+    why: "Four strokes, each half a turn: intake, compression, power, exhaust make two full rotations.",
+  },
+  {
+    q: "Torque has peaked and is starting to fall, but rpm is still climbing. What is power doing?",
+    options: ["Falling with torque", "Still rising, because power is torque times speed", "Staying constant"],
+    answer: 1,
+    why: "Power = torque × angular speed. While rpm rises faster than torque falls, power keeps increasing — which is why peak power comes after peak torque.",
+  },
+  {
+    q: "Why might a driver deliberately shift early out of a slow uphill corner?",
+    options: ["To make more power", "To soften the push on rear tyres that are already near their grip limit", "Because the engine overheats at high rpm"],
+    answer: 1,
+    why: "A traction decision: an earlier shift reduces the torque spike at the wheels and keeps the tyres inside the friction circle.",
+  },
+]} />

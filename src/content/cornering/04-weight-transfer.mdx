@@ -1,0 +1,102 @@
+## The car does not get heavier — the load moves
+
+Brake, and the nose dives. Accelerate, and it squats. Turn, and it rolls. None of that changes
+how much the car weighs; it changes **which tyres are carrying it**. Every pedal and steering
+input shifts load between the four contact patches, and because load is what makes grip, every
+input changes where the grip is.
+
+The amount that moves is set by three things you can see on any car: how hard you are
+accelerating, how high the centre of gravity sits, and how far apart the wheels are.
+
+<Callout tone="physics" title="How much moves">
+  Braking or accelerating: **ΔW = m · a · h / L** — mass times acceleration times CG height,
+  divided by wheelbase. Cornering: the same, with the track width instead of the wheelbase. A
+  1,300 kg car with its CG 0.5 m up and a 2.7 m wheelbase braking at 1 g moves about 240 kg from
+  the rear axle to the front. Lower the CG and less moves — which is why race cars are built low
+  and why a roof box ruins a hot hatch.
+</Callout>
+
+<Figure title="Load on each tyre" kind="3D · interactive" caption="Columns are the load on each tyre; the body motion is exaggerated so you can see it. Try the presets, then drag the CG height and watch the transfer shrink.">
+  <WeightTransfer />
+</Figure>
+
+## Moving load costs grip
+
+Watch the "total grip" readout as you pull the sliders. It never goes *up*. A tyre's grip grows
+with load, but less than proportionally — put twice the load on a tyre and you get perhaps 1.8
+times the grip. So when load leaves one tyre and lands on another, the tyre gaining load gains
+less than the tyre losing it lost. The pair ends up with less grip than when the load was shared.
+
+This is the physical reason behind two pieces of driver folklore:
+
+**Smooth is fast.** Every abrupt input is a spike of load transfer, and every spike is a moment of
+lower total grip. Squeeze the brake, roll onto the throttle, wind the steering on progressively.
+The car has the same grip at the end of the input either way; the smooth driver kept more of it
+during.
+
+**Balance is a setting you drive.** Load on the front means the front grips: the car turns in
+eagerly, and the rear is the axle that gives way first. Load on the rear means the rear grips: the
+car is stable, and the front is the axle that pushes wide. The pedals are a balance control.
+
+## What each input does to the balance
+
+**Brakes on** — load forward, front grips, rear light. Good for turn-in; dangerous mid-corner in a
+car with its weight at the back. **Throttle on** — load rearward, rear grips, front light. Stable,
+but the car wants to run wide: this is why you cannot "power through" understeer in a rear-drive
+car. **Lift off mid-corner** — load snaps forward, the rear unloads while it is still being asked
+to corner. That is *lift-off oversteer*, the most common way a fast driver spins: everything was
+fine until they got scared and lifted.
+
+<Callout tone="warning">
+  If the car pushes wide mid-corner, the instinct is to add steering. The front tyres are already at
+  their limit; more angle only scrubs. Instead, ease the throttle a fraction — load moves forward, the
+  front tyres get grip back, the nose tucks in. It is counter-intuitive and it works every time.
+</Callout>
+
+## The Nordschleife adds a fourth force
+
+On a flat track, load transfer comes from your inputs. On the Nordschleife the road itself does
+it. A **compression** (the bottom of the Fuchsröhre, the dip before Pflanzgarten) presses the
+whole car into the ground: all four tyres gain load, grip goes up, and the car feels glued. A
+**crest** (Flugplatz, Quiddelbacher Höhe, Schwedenkreuz) does the opposite: the car goes light,
+grip falls, and any steering you are holding over the top does very little. Brake before the
+crest, steer after it, and let the compressions do the work of turning.
+
+<Callout tone="track">
+  Adenauer Forst is a good laboratory: a downhill entry loads the front, the tight right rewards a
+  patient throttle, and lifting in the middle of the left–right will spin the car with almost no
+  warning. Learn what a stable throttle feels like here and it transfers to every other corner.
+</Callout>
+
+<Exercise car="A rear-drive road car (an M3, a Cayman) — it shows balance clearly" laps="5 laps" track="Nürburgring Nordschleife — Adenauer Forst and Wehrseifen">
+  <ol>
+    <li>Two laps driven normally. In each of the two corners, notice which end of the car moves
+    first: does the front push wide, or does the rear come round?</li>
+    <li>Lap 3: at the apex of Wehrseifen, deliberately ease the throttle a fraction instead of
+    adding steering when the car pushes. Feel the nose tuck.</li>
+    <li>Laps 4–5: through the Adenauer Forst chicane, keep a steady, small throttle from turn-in
+    to exit — no lifts. Count how many corrections the wheel needs. Fewer corrections means the
+    load stayed put.</li>
+  </ol>
+</Exercise>
+
+<Quiz lessonId="cornering/weight-transfer" questions={[
+  {
+    q: "Why does moving load between tyres reduce the car's total grip?",
+    options: ["Because the car gets heavier under acceleration", "Because tyre grip grows less than proportionally with load", "It doesn't — total grip is always the same"],
+    answer: 1,
+    why: "Doubling the load on a tyre gives less than double the grip, so the tyre gaining load gains less than the unloading tyre loses.",
+  },
+  {
+    q: "The car understeers mid-corner. What is the fix?",
+    options: ["Add more steering angle", "Ease the throttle slightly so load moves to the front", "Brake hard"],
+    answer: 1,
+    why: "The front tyres are already at their limit. A small lift moves load forward and gives them grip back; more angle only scrubs.",
+  },
+  {
+    q: "Which of these makes the car go light and lose grip on the Nordschleife?",
+    options: ["A compression at the bottom of a dip", "A crest", "A banked corner"],
+    answer: 1,
+    why: "Over a crest the road falls away, vertical load drops on all four tyres, and steering held over the top does little. Brake before, steer after.",
+  },
+]} />

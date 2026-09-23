@@ -1,0 +1,108 @@
+## The brake pedal is not a switch
+
+A tyre makes its peak braking force when it is slipping just a little — turning perhaps 10–15%
+slower than the road is passing under it. Push harder and it locks: a sliding tyre makes *less*
+force than a rolling one, the car stops turning, and a flat spot appears. Push too softly and you
+are leaving stopping distance on the table. **Threshold braking** is living on that edge.
+
+The shape of a good brake application is not a square. It is a sharp rise to near-maximum
+pressure in the first tenth of a second, while the car is straight and the load is still moving
+forward onto the front tyres, then a long, steady *release* as speed falls and the corner arrives.
+Speed falls, so the aerodynamic load falls, so the grip falls, so the pressure the tyre can take
+falls with it. Cars with ABS forgive the peak; no car forgives releasing too early.
+
+<Callout tone="warning">
+  "Brake later" is the last thing to learn, not the first. Most beginners already brake late enough;
+  what they do wrong is brake *too long and too gently*, arriving at the apex with the car still
+  unsettled and the throttle nowhere near. Fix the release before you move the marker.
+</Callout>
+
+## Braking markers
+
+You cannot judge 250 → 90 km/h by feel. Every corner needs a **reference point** where the pedal
+goes down: a distance board, a change in the kerb, a bridge, a tree, a crack in the tarmac. Pick
+something that will still be there in a race, at night, with a car alongside. On the Nordschleife
+the boards are scarce, so drivers use the landscape — the end of the Armco, the crest before the
+corner, the marshal post.
+
+Start with a marker that is obviously too early. Move it later in steps of one car length until
+the car is no longer settled at the apex, then go back one step. That is your marker; only
+telemetry should move it after that.
+
+## The friction circle
+
+Here is the diagram that explains almost all of car control. A tyre has one budget of grip. It can
+spend it on braking, on cornering, or on some of each — but the *total* cannot exceed the limit.
+Draw the limit as a circle: braking points down, accelerating points up, cornering points sideways.
+Wherever your demand lands inside the circle, you are safe; on the edge, you are at the limit; outside
+it, you are sliding.
+
+<Figure title="Drag the grip demand" kind="2D · interactive" caption="The point is what you are asking of the tyre. Notice that at 100% braking there is nothing left to turn with, and that every bit of steering you add must be paid for by releasing brake.">
+  <FrictionCircle />
+</Figure>
+
+Play the two scripted entries. **Brake, then turn** does everything in straight lines: full brake,
+release to nothing, then turn. Between those phases the demand passes back through the middle of
+the circle — grip you had and didn't use. **Trail braking** hands the budget over gradually: as
+the steering goes on, the brake comes off by exactly the amount the cornering now needs, and the
+point slides around the *edge* of the circle. Same tyre, same corner, every last bit used.
+
+<Callout tone="physics" title="Why the edge is faster">
+  If the tyre can give 1.4 g total and you are cornering at 1.0 g, the remaining budget for braking
+  is √(1.4² − 1.0²) ≈ 0.98 g — not 0.4 g. The circle is generous in the middle of its arc. That is
+  why a driver who keeps some brake on into the corner can carry so much more speed to the apex:
+  they are still slowing down while already turning.
+</Callout>
+
+## Trail braking, in the hands
+
+Trail braking is simply braking that continues past the turn-in point, tapering to zero at or
+just before the apex. Two things make it fast. The obvious one is the friction circle above. The
+less obvious one is **load**: while the brakes are on, the nose is down and the front tyres are
+pressed into the road, so they have more grip exactly when you ask them to turn. Release the
+brake completely before turning and the load moves back, the front goes light, and the car pushes
+wide — understeer you created yourself.
+
+The risk runs the other way too. Too much brake still on when the steering is loaded, and the
+front tyres exceed their circle and lock, or the rear goes light enough to step out. In a
+rear-engined car, or anything with the weight over the back, trail braking is powerful and
+dangerous in equal measure.
+
+<Callout tone="track">
+  Aremberg is the classic place to learn this on the Nordschleife: a heavy braking zone downhill,
+  a 120° left, and the Fuchsröhre plunge to reward a good exit. Wehrseifen is the harder exam —
+  slow, tight, and cambered so that the front loads up under braking.
+</Callout>
+
+<Exercise car="A GT3 or any car with reliable brakes" laps="6 laps, one corner" track="Nürburgring Nordschleife — Aremberg">
+  <ol>
+    <li>Laps 1–2: choose a braking reference for Aremberg that feels early. Brake hard and finish
+    all braking before you turn. Note where the car settles.</li>
+    <li>Laps 3–4: same marker. This time keep about a third of the pedal on as you turn in, and
+    bleed it off so it reaches zero at the apex. The nose should stay planted and the car should
+    rotate more easily.</li>
+    <li>Laps 5–6: move the marker one car-length later and repeat. If the car pushes wide, the
+    release came too early; if the rear moves, you carried too much pedal too deep.</li>
+  </ol>
+</Exercise>
+
+<Quiz lessonId="cornering/braking-and-trail-braking" questions={[
+  {
+    q: "You are cornering at 1.0 g on tyres that give 1.4 g total. How much braking can you still add?",
+    options: ["0.4 g", "About 1.0 g", "None — the tyres are busy turning"],
+    answer: 1,
+    why: "The friction circle adds vectors, not numbers: √(1.4² − 1.0²) ≈ 0.98 g remains for braking.",
+  },
+  {
+    q: "What is the most common braking mistake for new drivers?",
+    options: ["Braking too late", "Braking too long and too softly, then releasing all at once", "Locking the rear tyres"],
+    answer: 1,
+    why: "A soft, long brake wastes grip and leaves the car unsettled at turn-in. The fix is a sharp initial application and a controlled release, not a later marker.",
+  },
+  {
+    q: "Besides using the whole friction circle, why does trail braking help the car turn in?",
+    options: ["It cools the front tyres", "It keeps the nose loaded so the front tyres have more grip at turn-in", "It makes the rear tyres slip, which rotates the car"],
+    answer: 1,
+    why: "Load is grip. Braking moves weight onto the front tyres exactly when you ask them to turn.",
+  },
+]} />

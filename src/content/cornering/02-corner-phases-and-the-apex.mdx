@@ -1,0 +1,107 @@
+## A corner has three jobs
+
+Drivers split every corner into phases because each one has a different job and a different
+mistake waiting in it.
+
+**Entry** runs from the braking point to the moment the car is pointed at the apex. The job is to
+lose exactly the right amount of speed while the car is still straight, then turn in once, cleanly.
+
+**The apex** is the point where the car is closest to the inside of the corner. It is also, almost
+always, the point of *minimum speed* — look for the bottom of the dip on the speed chart. From
+here the corner starts opening up.
+
+**Exit** runs from the apex to the point where the car is straight again and the steering is
+unwound. The job is to get back to full throttle as early as the remaining steering allows, and to
+use every centimetre of road on the outside.
+
+<Callout tone="tip">
+  "Slow in, fast out" is the oldest advice in racing and still the best. A car that enters a little
+  too slow loses a tenth in the corner. A car that enters too fast leaves slow, and loses that tenth
+  again on every metre of the straight.
+</Callout>
+
+## Where you apex changes everything
+
+The geometric apex — the exact middle of the corner — gives the biggest possible radius, so it is
+the fastest way through a corner *in isolation*. But corners are never in isolation. What comes
+after decides where the apex should be.
+
+A **late apex** means turning in later, running a tighter arc in the first half of the corner, and
+touching the inside past the middle. The car is slower at the apex, but at that moment it is already
+pointing down the straight, so the throttle goes down earlier and the exit is straighter. An
+**early apex** is the opposite: a gentle entry that feels fast, an apex before the middle, and then
+the road runs out on the exit — the car is still turning hard when it reaches the outside edge, so
+you must stay off the throttle or lift.
+
+<Figure title="Move the apex, race the geometric line" kind="3D · race them" caption="Orange is your apex; the ghost always takes the geometric apex. Drag the straight longer and watch the late apex win by more; shorten it and the geometric line catches up.">
+  <CornerSim preset="apex" />
+</Figure>
+
+Try this sequence. Set the straight to 260 m and slide the apex from 50% to 70%: minimum speed
+falls a little, but full throttle arrives earlier and the gap at the end of the straight goes
+the orange car's way. Now shorten the straight to 40 m — the corner is followed immediately by
+something else — and the geometric apex becomes the better answer, because there is no straight
+to cash the exit speed on.
+
+<Callout tone="physics" title="Why the optimiser prefers late">
+  The simulator scores each apex by time to the end of the straight, not by speed at the apex. Exit
+  speed compounds along the straight; apex speed does not. That asymmetry is the whole argument for
+  the late apex, and it gets stronger the longer the straight and the more powerful the car.
+</Callout>
+
+## Priority corners
+
+Since the exit matters most where a long straight follows, some corners are worth far more than
+others. Drivers call them **priority corners** and give up time in the corner before them if that
+helps the exit. On the Nordschleife the clearest example is **Galgenkopf**, the long right-hander
+onto Döttinger Höhe: 2.2 km of straight means every km/h you carry out of Galgenkopf is worth
+several tenths by Antoniusbuche. **Bergwerk** into the Kesselchen climb is another.
+
+<Callout tone="track">
+  The Hatzenbach esses are the opposite kind: seven linked corners where the only exit that matters
+  is the last one. Drive the first six to set up the seventh — sacrifice their apexes, keep the car
+  on the side of the road that lets you take the final right-hander with the widest arc.
+</Callout>
+
+## Corner shapes you will meet
+
+Not every corner is a constant-radius arc, and the phases stretch to fit:
+
+A **hairpin** (Wehrseifen, Ex-Mühle) is long and slow. The late apex is extreme — turn in late,
+square the corner off, and prioritise the exit because the car is so slow that acceleration is
+everything. A **double apex** (Brünnchen) is two corners disguised as one: usually you take the
+first as a setup corner and apex the second properly. A **decreasing-radius** corner tightens on
+you: brake later than feels right and apex late, or the second half will push you wide. An
+**increasing-radius** corner opens: an earlier apex is fine, and the throttle can go down early.
+
+<Exercise car="A GT3 car" laps="Full laps, attention on one corner" track="Nürburgring Nordschleife — Galgenkopf">
+  <ol>
+    <li>Drive normally, but on every lap note the speed shown on your HUD at the end of Döttinger
+    Höhe, just before the Antoniusbuche kink. Write it down.</li>
+    <li>Lap 2: apex Galgenkopf where you always did. Lap 3: turn in a car-length later and touch
+    the inside kerb clearly past the middle of the corner. Lap 4: later still.</li>
+    <li>Compare the Antoniusbuche speeds. The apex that gave the highest number is your Galgenkopf
+    apex until telemetry tells you otherwise. Expect the later apex to feel slower and be faster.</li>
+  </ol>
+</Exercise>
+
+<Quiz lessonId="cornering/corner-phases-and-the-apex" questions={[
+  {
+    q: "A long straight follows the corner. Where should the apex be?",
+    options: ["Early — turn in gently and carry entry speed", "Geometric — the exact middle", "Late — tighter entry, straighter exit, earlier throttle"],
+    answer: 2,
+    why: "Exit speed compounds along the straight, so a straighter exit and earlier throttle beat a slightly higher apex speed.",
+  },
+  {
+    q: "What usually happens after an early apex?",
+    options: ["The car runs out of road on the exit and you have to lift", "The car understeers on entry", "Nothing — early apexes are just a style choice"],
+    answer: 0,
+    why: "Apexing early leaves most of the turning for the second half of the corner, so the car is still turning hard when it reaches the outside edge.",
+  },
+  {
+    q: "Where is the car's minimum speed in a well-driven corner?",
+    options: ["At the braking point", "At or just before the apex", "At the exit"],
+    answer: 1,
+    why: "Entry is about losing speed, exit is about gaining it; the apex is the turnaround.",
+  },
+]} />

@@ -1,0 +1,96 @@
+## Grip is a budget
+
+A tyre can push on the road only so hard before it slides. Call that limit **μ·g**: for a road car
+on good tyres it is roughly 1 g of acceleration in *any* direction; a GT3 car on slicks manages
+1.5 g and more; a formula car with downforce well over 2 g. That budget is all you get, and every
+corner is a question of how to spend it.
+
+Going round a corner of radius **R** at speed **v** needs a sideways acceleration of **v² / R**.
+The tyres can supply at most μ·g. Put the two together and the fastest speed the corner allows is
+
+<Callout tone="physics" title="The one equation of cornering">
+  **v<sub>max</sub> = √(μ · g · R)**. Speed grows with the *square root* of the radius: to go twice as
+  fast through a corner you need four times the radius. With μ = 1.5 and R = 40 m that is 24 m/s,
+  about 87 km/h. At R = 80 m it is 123 km/h.
+</Callout>
+
+You cannot change μ from the driver's seat, and g is not negotiable. **The only thing a driver
+controls is R.**
+
+## The road is wider than the car
+
+A corner painted on a map has one radius. A corner *driven* has as many radii as there are lines
+through it, because the road is 10–15 m wide and the car is under 2 m. Start on the outside, cut
+to the inside at the middle, let the car run to the outside again on exit, and you have drawn a
+much gentler arc than the road itself — a bigger R, so a higher v, for free.
+
+That is the racing line. Everything else in this module is refinement.
+
+<Figure title="Three ways through the same corner" kind="3D · race them" caption="Orange is the line the optimiser found fastest; the car on it pulls away every lap. Click a chip to put the camera and markers on a different line. Speed colouring: red is slow, cyan is fast.">
+  <CornerSim preset="lines" />
+</Figure>
+
+Watch the three cars leave the corner. **Hugging the inside** is the shortest path, but its radius
+is the smallest, so the car crawls through the middle and leaves slowly. **The middle of the road**
+is a little faster. **The racing line** carries more speed through the corner *and* is travelling
+faster at the end of the straight — that gap keeps growing for as long as the straight lasts.
+
+<Callout tone="tip">
+  The chart under the 3D view is the part real engineers stare at. The dip is the corner; how low
+  it goes is your minimum speed, and how early the green throttle band starts again is your exit.
+  Learn to read that shape and every telemetry tool you meet later will make sense.
+</Callout>
+
+## Why the longer path wins
+
+It sounds wrong that a *longer* line is faster. Two things are happening. Inside the corner the
+time is roughly the arc length divided by the speed, and with speed rising as √R while length
+rises as R, a bigger arc is slightly slower on its own. But the corner is short and the straight
+after it is long: the car that leaves 10 km/h faster keeps that advantage, and adds to it, all the
+way down the straight. Corners are where you *set up* speed; straights are where you *collect* it.
+
+<Callout tone="warning">
+  Beginners drive the racing line as a shape to be traced. It is not a shape — it is a consequence
+  of wanting the biggest radius. When you understand *why* the line is there, you will know how to
+  change it when the corner that follows demands it (next lesson).
+</Callout>
+
+<Exercise car="Any GT3 or a Porsche Cayman GT4" laps="5 laps of the first sector">
+  <ol>
+    <li>Turn on Assetto Corsa's ideal-line app for two laps of the section from the start line to
+    <strong>Hocheichen</strong>. Don't chase it — just watch where it touches the edges of the road.</li>
+    <li>Turn it off. For three more laps, on every corner say out loud "outside … inside … outside"
+    and make the car touch all three. Use the whole road, kerb to kerb.</li>
+    <li>Watch the replay from the TV camera. Where did you leave road unused? That unused metre of
+    tarmac was radius you paid for and didn't spend.</li>
+  </ol>
+</Exercise>
+
+<Quiz lessonId="cornering/the-racing-line" questions={[
+  {
+    q: "Why is the outside–inside–outside line faster through a corner?",
+    options: [
+      "It is the shortest distance",
+      "It has the largest radius, so the same grip allows a higher speed",
+      "It keeps the tyres cooler",
+    ],
+    answer: 1,
+    why: "Grip is fixed, so speed is set by radius: v = √(μgR). The wide line is longer, but the extra speed it allows, and the higher speed it carries onto the straight, more than pay for the distance.",
+  },
+  {
+    q: "A corner has R = 40 m and your tyres give 1.0 g. You find a line with R = 60 m. Roughly how much faster can you take it?",
+    options: ["About 50% faster", "About 22% faster", "Twice as fast"],
+    answer: 1,
+    why: "Speed scales with √R. √(60/40) = 1.22, so about 22% faster — from ~71 km/h to ~87 km/h.",
+  },
+  {
+    q: "Where does the racing line make most of its lap time?",
+    options: [
+      "In the middle of the corner, where the car is slowest",
+      "On the straight that follows, by arriving there with more speed",
+      "Under braking, by braking later",
+    ],
+    answer: 1,
+    why: "The corner itself is short. A few km/h more at the exit is carried, and compounded, for the whole length of the next straight.",
+  },
+]} />
