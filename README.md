@@ -1,4 +1,26 @@
-# Late Apex
+<!-- header:start -->
+<div align="center">
+
+<img src=".github/assets/banner.png" alt="Racing technique, taught with 3D simulations A Next.js course for sim racers with physics labs and a 3D lap explorer of the Nordschleife." width="100%">
+
+<br>
+
+![framework: Next.js 16](https://img.shields.io/badge/framework-Next.js_16-1b1b1f?style=flat-square)
+![3D: three.js](https://img.shields.io/badge/3D-three.js-1b1b1f?style=flat-square)
+![content: MDX](https://img.shields.io/badge/content-MDX-1b1b1f?style=flat-square)
+![track data: Assetto Corsa](https://img.shields.io/badge/track_data-Assetto_Corsa-1b1b1f?style=flat-square)
+[![license: MIT](https://img.shields.io/badge/license-MIT-1b1b1f?style=flat-square)](LICENSE)
+
+**[Run it](#run-it)** · **[What is in it](#what-is-in-it)** · **[Project layout](#project-layout)** · **[Adding a lesson](#adding-a-lesson)**
+
+</div>
+<!-- header:end -->
+
+## What this is
+
+Late Apex is a web app that teaches how to drive a race car faster in the simulator Assetto Corsa. Each lesson explains one idea, such as where to brake or which line to take through a corner, and lets you try it in an interactive 3D model.
+
+The simulations are not animations. A **lap-time physics model written from scratch** computes speed, braking and the fastest line as you move a slider, and the same model drives a lap of a **real 20.8 km track** built from the game's data.
 
 A personal racing academy for Assetto Corsa drivers: lessons on racing technique, vehicle
 dynamics and engines, each taught with an interactive 3D simulation, plus a 3D explorer of the
@@ -73,3 +95,9 @@ python scripts/parse_ai_line.py fast_lane.ai public/data/<track>.json --name "Tr
 ```
 
 then point `LapExplorerInner` at the new file (or add a track picker — see the architecture doc).
+
+---
+
+<div align="center">
+<sub>Built by <a href="https://chetansaiyarlagadda.com">Chetan Sai Yarlagadda</a> · <a href="https://github.com/ChetanYarlagadda">more projects</a></sub>
+</div>
